@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر FAS - نموذج</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;--card:#141414;--muted:#1c1c1c;--accent:#e11b1b;--text:#fafafa;--sub:#c7c7c7;--ok:#16a34a;--warn:#f59e0b;
+      --radius:18px;--shadow:0 10px 30px rgba(0,0,0,.25)
+    }
+    *{box-sizing:border-box} html,body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Naskh Arabic",Tahoma,Arial; background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:16px}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.8);backdrop-filter:blur(6px);border-bottom:1px solid #222}
+    .nav-inner{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{background:#1a1a1a;border:1px solid #2a2a2a;padding:10px 14px;border-radius:12px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+    .btn:hover{transform:translateY(-1px);border-color:#3a3a3a}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;border-color:#2a2a2a}
+    .hero{padding:38px 0 10px}
+    .banner{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    .card{background:linear-gradient(180deg,#121212,#0e0e0e);border:1px solid #222;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card .pad{padding:18px}
+    .title{font-size:28px;margin:0 0 8px}
+    .sub{color:var(--sub)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    @media (max-width:900px){.banner{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+    /* المنتج */
+    .product{display:flex;flex-direction:column;gap:10px}
+    .thumb{aspect-ratio:3/4;background:#0f0f0f url("https://images.unsplash.com/photo-1606112219348-204d7d8b94ee?q=80&w=600&auto=format&fit=crop");background-size:cover;background-position:center;border-radius:14px;border:1px solid #222}
+    .badge{position:absolute;inset:auto auto 12px 12px;background:#0b0b0bcc;border:1px solid #2a2a2a;color:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
+    .thumb-wrap{position:relative}
+    .price{font-weight:700}
+
+    /* أقسام */
+    section{scroll-margin-top:90px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0}
+
+    /* المودالات */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+    .modal.open{display:flex}
+    .modal .box{background:var(--card);border:1px solid #262626;border-radius:16px;min-width:320px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+    .modal .box .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #262626}
+    .modal .box .bd{padding:14px;display:grid;gap:12px}
+    .field{display:grid;gap:6px}
+    .field input,.field select,.field textarea{background:#0d0d0d;border:1px solid #262626;color:#fff;border-radius:10px;padding:10px}
+    .tabs{display:flex;border:1px solid #262626;border-radius:12px;overflow:hidden}
+    .tab{flex:1;text-align:center;padding:10px;font-weight:600;background:#101010;cursor:pointer}
+    .tab.active{background:#1a1a1a;color:#fff}
+
+    .footer{margin:36px 0 24px;color:#9a9a9a;text-align:center;font-size:14px}
+  </style>
+</head>
+<body>
+  <!-- شريط علوي -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="dot"></span> FAS</div>
+      <div class="nav-links">
+        <a class="btn" href="#products">المنتجات</a>
+        <button class="btn" id="open-language">اللغة/العملة</button>
+        <button class="btn" id="open-login">تسجيل الدخول</button>
+        <a class="btn ghost" href="#admin-apply">تقديم إدارة</a>
+        <a class="btn primary" href="#" title="رابط الموقع" id="site-link">الرابط الخاص بالموقع</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- هيرو -->
+  <header class="hero container">
+    <div class="banner">
+      <div class="card pad">
+        <h1 class="title"></h1>
+        <p class="sub">واجهة جاهزة للتعديل: منتجات، تسجيل دخول للعميل والإدارة، ونموذج تقديم الانضمام إلى فريق الإدارة.</p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <a class="btn primary" href="#products">ابدأ التسوق</a>
+          <a class="btn" href="#admin-apply">قدّم للإدارة</a>
+        </div>
+      </div>
+      <div class="card pad">
+        <h3 style="margin:0 0 6px">خصم ترحيبي</h3>
+        <p class="sub" style="margin:0">خصم 15% للعملاء الجدد – مثال توضيحي.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- المنتجات -->
+  <section id="products" class="container">
+    <div class="section-head">
+      <h2 style="margin:0">المنتجات</h2>
+      <div style="display:flex;gap:8px">
+        <select id="currencySel" class="btn" style="padding:8px 10px">
+          <option value="SAR">ريال سعودي (SAR)</option>
+          <option value="USD">دولار (USD)</option>
+          <option value="EUR">يورو (EUR)</option>
+        </select>
+        <input id="search" class="btn" placeholder="ابحث عن منتج" style="padding:10px 12px;min-width:220px" />
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid"></div>
+  </section>
+
+  <!-- تقديم إدارة -->
+  <section id="admin-apply" class="container" style="margin-top:26px">
+    <div class="card">
+      <div class="pad">
+        <h3 style="margin-top:0">نموذج تقديم للإدارة</h3>
+        <form id="applyForm" class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label>الاسم</label><input required name="name" placeholder="اسمك الثلاثي" /></div>
+          <div class="field"><label>كم عمرك؟</label><input required type="number" min="10" max="100" name="age" placeholder="مثال: 18" /></div>
+          <div class="field" style="grid-column:1/-1"><label>سبب تقديمك</label><textarea required name="reason" rows="3" placeholder="لماذا تريد الانضمام للإدارة؟"></textarea></div>
+          <div class="field" style="grid-column:1/-1"><label>إيش راح تفيد المتجر؟</label><textarea required name="value" rows="3" placeholder="خبراتك، أفكارك، وكيف ستضيف قيمة."></textarea></div>
+          <div style="grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end">
+            <button type="reset" class="btn">مسح</button>
+            <button class="btn primary" type="submit">إرسال الطلب</button>
+          </div>
+        </form>
+        <p id="applyMsg" class="sub" style="margin:10px 0 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">© 2025 فوكس ستور - نموذج واجهة قابل للتعديل</footer>
+
+  <!-- مودال اللغة/العملة -->
+  <div class="modal" id="langModal" aria-hidden="true">
+    <div class="box">
+      <div class="hd">
+        <strong>اللغة</strong>
+        <button class="btn" id="close-language">إغلاق</button>
+      </div>
+      <div class="bd">
+        <div class="field">
+          <label>اختر اللغة</label>
+          <select id="langSel">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>العملة</label>
+          <select id="modalCurrency">
+            <option value="SAR">ريال سعودي (SAR)</option>
+            <option value="USD">دولار (USD)</option>
+            <option value="EUR">يورو (EUR)</option>
+          </select>
+        </div>
+        <button class="btn primary" id="saveLang">موافق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تسجيل الدخول (عميل / إدارة) -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="box">
+      <div class="hd">
+        <strong>تسجيل الدخول</strong>
+        <button class="btn" id="close-login">إغلاق</button>
+      </div>
+      <div class="bd">
+        <div class="tabs" role="tablist">
+          <div class="tab active" data-tab="customer">عميل</div>
+          <div class="tab" data-tab="admin">إدارة</div>
+        </div>
+        <form id="customerForm" class="field" style="margin-top:10px">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="example@email.com" required />
+          <label>كلمة المرور</label>
+          <input type="password" placeholder="••••••••" required />
+          <button class="btn primary" type="submit">دخول العميل</button>
+        </form>
+        <form id="adminForm" class="field" style="margin-top:10px;display:none">
+          <label>اسم المستخدم (إدارة)</label>
+          <input placeholder="admin" required />
+          <label>كلمة المرور</label>
+          <input type="password" placeholder="••••••••" required />
+          <button class="btn primary" type="submit">دخول الإدارة</button>
+        </form>
+        <p class="sub">* هذه واجهة تجريبية. اربطها لاحقاً بواجهة برمجة/باك إند حسب نظامك.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // بيانات منتجات تجريبية
+    const PRODUCTS=[
+      {id:1,title:"Call of Duty - Bot Lobby", price:{SAR:79,USD:21,EUR:19}, tag:"غير فعال"},
+      {id:2,title:"Call of Duty - RADAR شهر", price:{SAR:179,USD:48,EUR:44}, tag:"تسليم فوري"},
+      {id:3,title:"Call of Duty - HACK خارجي", price:{SAR:1,USD:1,EUR:1}, tag:"نفدت الكمية"},
+      {id:4,title:"Fortnite - Chair يوم", price:{SAR:45,USD:12,EUR:11}, tag:"اشتراك يوم"}
+    ];
+
+    const grid=document.getElementById('productsGrid');
+    const currencySel=document.getElementById('currencySel');
+    const search=document.getElementById('search');
+
+    function render(){
+      const cur=currencySel.value;
+      const term=search.value?.toLowerCase()||'';
+      grid.innerHTML='';
+      PRODUCTS.filter(p=>p.title.toLowerCase().includes(term)).forEach(p=>{
+        const card=document.createElement('div');
+        card.className='card product pad';
+        card.innerHTML=`
+          <div class="thumb-wrap">
+            <div class="thumb"></div>
+            <span class="badge">${p.tag}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-weight:700">${p.title}</div>
+            <div class="price">${p.price[cur]} <span class="sub" style="font-weight:600">${cur}</span></div>
+          </div>
+          <button class="btn primary">أضف للسلة +</button>
+        `;
+        grid.appendChild(card);
+      })
+    }
+    currencySel.addEventListener('change',render);
+    search.addEventListener('input',render);
+    render();
+
+    // مودال اللغة/العملة
+    const langModal=document.getElementById('langModal');
+    const openLang=document.getElementById('open-language');
+    const closeLang=document.getElementById('close-language');
+    const saveLang=document.getElementById('saveLang');
+    const modalCurrency=document.getElementById('modalCurrency');
+    const siteLink=document.getElementById('site-link');
+
+    openLang.onclick=()=>langModal.classList.add('open');
+    closeLang.onclick=()=>langModal.classList.remove('open');
+    saveLang.onclick=()=>{ currencySel.value=modalCurrency.value; render(); langModal.classList.remove('open'); };
+
+    // مودال تسجيل الدخول
+    const loginModal=document.getElementById('loginModal');
+    const openLogin=document.getElementById('open-login');
+    const closeLogin=document.getElementById('close-login');
+    const customerForm=document.getElementById('customerForm');
+    const adminForm=document.getElementById('adminForm');
+
+    openLogin.onclick=()=>loginModal.classList.add('open');
+    closeLogin.onclick=()=>loginModal.classList.remove('open');
+
+    document.querySelectorAll('.tab').forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const k=tab.dataset.tab;
+        customerForm.style.display= (k==='customer')?'grid':'none';
+        adminForm.style.display= (k==='admin')?'grid':'none';
+      });
+    })
+
+    customerForm.addEventListener('submit',e=>{e.preventDefault();alert('تسجيل دخول العميل (نموذج)');loginModal.classList.remove('open')});
+    adminForm.addEventListener('submit',e=>{e.preventDefault();alert('تسجيل دخول الإدارة (نموذج)');loginModal.classList.remove('open')});
+
+    // تقديم إدارة
+    const applyForm=document.getElementById('applyForm');
+    const applyMsg=document.getElementById('applyMsg');
+    applyForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(applyForm).entries());
+      applyMsg.textContent=`تم استلام طلبك يا ${data.name}. سنراجع طلبك خلال 24-48 ساعة.`;
+      applyForm.reset();
+    });
+
+    // رابط الموقع الخاص — ضع رابطك هنا لاحقاً
+    siteLink.addEventListener('click',e=>{
+      e.preventDefault();
+      alert('ضع هنا رابط موقعك لاحقاً (Placeholder)');
+    });
+  </script>
+</body>
+</html>
